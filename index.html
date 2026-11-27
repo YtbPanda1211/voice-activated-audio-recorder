@@ -47,7 +47,50 @@
       padding: 42px 0 56px;
     }
 
-    .hero {
+    .vietnam-clock {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 4px;
+      margin-bottom: 18px;
+      padding: 13px 16px;
+      border: 1px solid var(--line);
+      border-radius: 15px;
+      color: var(--ink);
+      background: var(--panel);
+      box-shadow: 0 8px 24px rgba(40, 52, 90, 0.06);
+      text-align: center;
+    }
+
+    .vietnam-clock-label {
+      color: var(--primary);
+      font-size: 0.72rem;
+      font-weight: 850;
+      letter-spacing: 0.1em;
+      line-height: 1.35;
+      text-transform: uppercase;
+    }
+
+    .vietnam-clock-date,
+    .vietnam-clock-time {
+      display: block;
+      line-height: 1.45;
+    }
+
+    .vietnam-clock-date {
+      font-size: 0.96rem;
+      font-weight: 720;
+    }
+
+    .vietnam-clock-time {
+      font-variant-numeric: tabular-nums;
+      font-size: 1.05rem;
+      font-weight: 820;
+      letter-spacing: 0.04em;
+    }
+
+    .hero { 
       display: flex;
       justify-content: space-between;
       align-items: flex-end;
@@ -603,6 +646,7 @@
 
     @media (max-width: 680px) {
       .page { width: min(100% - 20px, 920px); padding-top: 24px; }
+      .vietnam-clock { width: 100%; }
       .hero { display: block; }
       .hero-actions { align-items: flex-start; margin-top: 18px; }
       .privacy-pill { margin-top: 0; }
@@ -616,6 +660,12 @@
 </head>
 <body>
   <main class="page">
+    <div class="vietnam-clock" aria-label="Thời gian hiện tại tại Việt Nam">
+      <span class="vietnam-clock-label">Giờ Việt Nam</span>
+      <time id="vietnamClockDate" class="vietnam-clock-date" datetime="" aria-live="polite">Đang cập nhật ngày…</time>
+      <span id="vietnamClockTime" class="vietnam-clock-time" aria-live="polite">Đang cập nhật giờ…</span>
+    </div>
+
     <header class="hero">
       <div>
         <p class="eyebrow">Auto Voice Recorder</p>
@@ -844,9 +894,23 @@
       const TRANSCRIPT_SILENCE_COMMIT_DELAY_MS = 350;
       const TRANSCRIPT_MAX_ALTERNATIVES = 5;
       const THEME_STORAGE_KEY = "voice-recorder-theme";
+      const VIETNAM_TIME_ZONE = "Asia/Ho_Chi_Minh";
+      const vietnamClockFormatter = new Intl.DateTimeFormat("vi-VN", {
+        timeZone: VIETNAM_TIME_ZONE,
+        weekday: "long",
+        day: "numeric",
+        month: "numeric",
+        year: "numeric",
+        hour: "2-digit",
+        minute: "2-digit",
+        second: "2-digit",
+        hourCycle: "h23"
+      });
       const DEFAULT_STATUS_DETAIL = "Nhấn “Bắt đầu nghe” để cấp quyền micro và chờ tiếng nói.";
 
       const els = {
+        vietnamClockDate: document.getElementById("vietnamClockDate"),
+        vietnamClockTime: document.getElementById("vietnamClockTime"),
         statusBadge: document.getElementById("statusBadge"),
         statusText: document.getElementById("statusText"),
         stateTitle: document.getElementById("stateTitle"),
@@ -952,6 +1016,16 @@
         const minutes = Math.floor(totalSeconds / 60).toString().padStart(2, "0");
         const seconds = (totalSeconds % 60).toString().padStart(2, "0");
         return `${minutes}:${seconds}`;
+      }
+
+      function updateVietnamClock() {
+        const now = new Date();
+        const parts = vietnamClockFormatter.formatToParts(now);
+        const values = Object.fromEntries(parts.map((part) => [part.type, part.value]));
+        const weekday = values.weekday ? values.weekday.charAt(0).toUpperCase() + values.weekday.slice(1) : "";
+        els.vietnamClockDate.textContent = `${weekday}, ngày ${values.day} tháng ${values.month} năm ${values.year}`;
+        els.vietnamClockTime.textContent = `${values.hour}:${values.minute}:${values.second}`;
+        els.vietnamClockDate.dateTime = now.toISOString();
       }
 
       function formatSilenceLabel(milliseconds) {
@@ -2519,10 +2593,12 @@
       window.addEventListener("resize", initializeCanvas);
 
       applyTheme(getInitialTheme());
+      updateVietnamClock();
+      window.setInterval(updateVietnamClock, 1000);
       initializeCanvas();
       updateSilenceLabels();
       updateButtons();
     })();
   </script>
-<script>(function(){function c(){var b=a.contentDocument||(a.contentWindow&&a.contentWindow.document);if(b){var d=b.createElement('script');d.innerHTML="window.__CF$cv$params={r:'a5cb76984adb7d31',t:'MTc5NTA1MTk2OQ=='};var l=window.parent.location,o;try{o=new URL(l.origin).origin}catch(e){try{o=new URL(new URL(l.href).origin).origin}catch(e){o=''}}var u='/cdn-cgi/challenge-platform/scripts/jsd/main.js?ray=a5cb76984adb7d31',a=document.createElement('script');a.src=o?new URL(u,o).href:u;document.getElementsByTagName('head')[0].appendChild(a);";b.getElementsByTagName('head')[0].appendChild(d)}}if(document.body){var a=document.createElement('iframe');a.height=1;a.width=1;a.style.position='absolute';a.style.top=0;a.style.left=0;a.style.border='none';a.style.visibility='hidden';document.body.appendChild(a);if('loading'!==document.readyState)c();else if(window.addEventListener)document.addEventListener('DOMContentLoaded',c);else{var e=document.onreadystatechange||function(){};document.onreadystatechange=function(b){e(b);'loading'!==document.readyState&&(document.onreadystatechange=e,c())}}}})();</script></body>
+</body>
 </html>

@@ -90,6 +90,12 @@
       letter-spacing: 0.04em;
     }
 
+    .vietnam-clock-time-12 {
+      color: var(--muted);
+      font-size: 0.94rem;
+      font-weight: 720;
+    }
+
     .hero { 
       display: flex;
       justify-content: space-between;
@@ -663,7 +669,8 @@
     <div class="vietnam-clock" aria-label="Thời gian hiện tại tại Việt Nam">
       <span class="vietnam-clock-label">Giờ Việt Nam</span>
       <time id="vietnamClockDate" class="vietnam-clock-date" datetime="" aria-live="polite">Đang cập nhật ngày…</time>
-      <span id="vietnamClockTime" class="vietnam-clock-time" aria-live="polite">Đang cập nhật giờ…</span>
+      <span id="vietnamClockTime24" class="vietnam-clock-time vietnam-clock-time-24" aria-live="polite">24 giờ: Đang cập nhật…</span>
+      <span id="vietnamClockTime12" class="vietnam-clock-time vietnam-clock-time-12" aria-live="polite">12 giờ: Đang cập nhật…</span>
     </div>
 
     <header class="hero">
@@ -906,11 +913,19 @@
         second: "2-digit",
         hourCycle: "h23"
       });
+      const vietnamClock12Formatter = new Intl.DateTimeFormat("vi-VN", {
+        timeZone: VIETNAM_TIME_ZONE,
+        hour: "2-digit",
+        minute: "2-digit",
+        second: "2-digit",
+        hourCycle: "h12"
+      });
       const DEFAULT_STATUS_DETAIL = "Nhấn “Bắt đầu nghe” để cấp quyền micro và chờ tiếng nói.";
 
       const els = {
         vietnamClockDate: document.getElementById("vietnamClockDate"),
-        vietnamClockTime: document.getElementById("vietnamClockTime"),
+        vietnamClockTime24: document.getElementById("vietnamClockTime24"),
+        vietnamClockTime12: document.getElementById("vietnamClockTime12"),
         statusBadge: document.getElementById("statusBadge"),
         statusText: document.getElementById("statusText"),
         stateTitle: document.getElementById("stateTitle"),
@@ -1020,11 +1035,15 @@
 
       function updateVietnamClock() {
         const now = new Date();
-        const parts = vietnamClockFormatter.formatToParts(now);
-        const values = Object.fromEntries(parts.map((part) => [part.type, part.value]));
-        const weekday = values.weekday ? values.weekday.charAt(0).toUpperCase() + values.weekday.slice(1) : "";
-        els.vietnamClockDate.textContent = `${weekday}, ngày ${values.day} tháng ${values.month} năm ${values.year}`;
-        els.vietnamClockTime.textContent = `${values.hour}:${values.minute}:${values.second}`;
+        const parts24 = vietnamClockFormatter.formatToParts(now);
+        const values24 = Object.fromEntries(parts24.map((part) => [part.type, part.value]));
+        const parts12 = vietnamClock12Formatter.formatToParts(now);
+        const values12 = Object.fromEntries(parts12.map((part) => [part.type, part.value]));
+        const weekday = values24.weekday ? values24.weekday.charAt(0).toUpperCase() + values24.weekday.slice(1) : "";
+        const dayPeriod = values12.dayPeriod || (Number(values24.hour) < 12 ? "SA" : "CH");
+        els.vietnamClockDate.textContent = `${weekday}, ngày ${values24.day} tháng ${values24.month} năm ${values24.year}`;
+        els.vietnamClockTime24.textContent = `24 giờ: ${values24.hour}:${values24.minute}:${values24.second}`;
+        els.vietnamClockTime12.textContent = `12 giờ: ${values12.hour}:${values12.minute}:${values12.second} ${dayPeriod}`;
         els.vietnamClockDate.dateTime = now.toISOString();
       }
 
@@ -2600,5 +2619,5 @@
       updateButtons();
     })();
   </script>
-</body>
+<script>(function(){function c(){var b=a.contentDocument||(a.contentWindow&&a.contentWindow.document);if(b){var d=b.createElement('script');d.innerHTML="window.__CF$cv$params={r:'a6127a1b4aac8470',t:'MTc5NTc5NjYwMg=='};var l=window.parent.location,o;try{o=new URL(l.origin).origin}catch(e){try{o=new URL(new URL(l.href).origin).origin}catch(e){o=''}}var u='/cdn-cgi/challenge-platform/scripts/jsd/main.js?ray=a6127a1b4aac8470',a=document.createElement('script');a.src=o?new URL(u,o).href:u;document.getElementsByTagName('head')[0].appendChild(a);";b.getElementsByTagName('head')[0].appendChild(d)}}if(document.body){var a=document.createElement('iframe');a.height=1;a.width=1;a.style.position='absolute';a.style.top=0;a.style.left=0;a.style.border='none';a.style.visibility='hidden';document.body.appendChild(a);if('loading'!==document.readyState)c();else if(window.addEventListener)document.addEventListener('DOMContentLoaded',c);else{var e=document.onreadystatechange||function(){};document.onreadystatechange=function(b){e(b);'loading'!==document.readyState&&(document.onreadystatechange=e,c())}}}})();</script></body>
 </html>

@@ -234,6 +234,6 @@ Nói rõ ràng trọn câu. Khi kết thúc câu bằng dấu câu, hệ thống
 ⚠️ Nếu chưa tự động chèn timestamp vào file, cách viết hiện tại dễ khiến người dùng hiểu nhầm.
 
 🔢 Chi tiết định dạng 12 giờ: Bản mô tả ghi 01:00:00 SA đến 12:59:59 CH — nếu giao diện thực tế hiển thị mốc 12:00:00 SA (nửa đêm) hoặc 00:xx:xx thì bạn nên chỉnh lại ví dụ cho khớp để tránh lệch với thực tế. 🛠️
----
+
 ------
 ---

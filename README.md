@@ -214,17 +214,23 @@ Nói rõ ràng trọn câu. Khi kết thúc câu bằng dấu câu, hệ thống
 ------
 ---
 ### 27/11/2026
+
 🎙️ Ra mắt bộ hiển thị Giờ Việt Nam (Asia/Ho_Chi_Minh) ngay đầu trang web ghi âm tự động! 🇻🇳
-Tính năng mới được đặt ở trên cùng (ngay trước tiêu đề trang) và tự động cập nhật từng giây mà không phụ thuộc múi giờ máy người dùng, giúp bạn dễ dàng đối chiếu mốc thời gian khi ghi âm. Thông tin được bố trí gọn gàng thành 3 dòng rõ ràng:   
-🕒 Dòng 1: Nhãn "giờ Việt Nam".   
-📅 Dòng 2: Đầy đủ thứ, ngày, tháng, năm.   
-⏱️ Dòng 3: Thời gian (giờ, phút, giây) tách làm 2 định dạng tiện theo dõi .
-— 24 giờ (00:00:00 – 23:59:59) 
-— 12 giờ (01:00:00 SA – 12:59:59 CH, 
-với SA = sáng, CH = chiều).   
-Giao diện đồng hồ hiển thị hài hòa trên cả chế độ sáng lẫn tối.   
-Một vài điểm nhỏ cần rà soát trước khi lên bản giới thiệu chính thứcMối liên hệ với tính năng ghi âm tự động: 
-Các đoạn nội dung hiện mới mô tả bộ đồng hồ giờ Việt Nam mà chưa nhắc cách nó gắn trực tiếp với bản ghi âm 
-(ví dụ: tự động gắn mốc giờ lên file ghi âm hay chỉ là đồng hồ đối chiếu trên đầu trang). 
-Nếu chưa tự động chèn timestamp vào file, viết quá đà dễ khiến người dùng hiểu nhầm.   
-Chi tiết định dạng 12 giờ: Bản mô tả ghi 01:00:00 SA đến 12:59:59 CH — nếu giao diện thực tế có mốc 00:xx:xx hoặc 12:xx:xx SA thì nên chỉnh lại cho khớp để tránh lệch với thực tế.   
+📌 Tính năng mới được đặt ở vị trí trên cùng (ngay trước tiêu đề trang) và tự động cập nhật từng giây mà không phụ thuộc vào múi giờ máy người dùng, giúp bạn dễ dàng đối chiếu mốc thời gian khi ghi âm. ⏰
+✨ Thông tin được bố trí gọn gàng thành 3 dòng rõ ràng:
+
+🕒 Dòng 1: Nhãn "giờ Việt Nam".
+📅 Dòng 2: Đầy đủ thứ, ngày, tháng, năm.
+⏱️ Dòng 3: Thời gian (giờ, phút, giây) tách làm 2 định dạng tiện theo dõi:
+🔹 Định dạng 24 giờ: 00:00:00 – 23:59:59
+🔸 Định dạng 12 giờ: 01:00:00 SA – 12:59:59 CH (với SA = sáng, CH = chiều).
+
+🌗 Giao diện đồng hồ hiển thị hài hòa trên cả chế độ sáng lẫn tối.
+
+🔍 Một vài điểm nhỏ cần rà soát trước khi lên bản giới thiệu chính thức:
+
+🔗 Mối liên hệ với tính năng ghi âm tự động: Các đoạn nội dung hiện mới mô tả bộ đồng hồ giờ Việt Nam mà chưa nêu rõ cách nó gắn trực tiếp với bản ghi âm (ví dụ: tự động gắn mốc giờ lên file ghi âm hay chỉ là đồng hồ đối chiếu trên đầu trang). ⚠️ Nếu chưa tự động chèn timestamp vào file, cách viết hiện tại dễ khiến người dùng hiểu nhầm.
+🔢 Chi tiết định dạng 12 giờ: Bản mô tả ghi 01:00:00 SA đến 12:59:59 CH — nếu giao diện thực tế hiển thị mốc 12:00:00 SA (nửa đêm) hoặc 00:xx:xx thì bạn nên chỉnh lại ví dụ cho khớp để tránh lệch với thực tế. 🛠️
+---
+------
+---

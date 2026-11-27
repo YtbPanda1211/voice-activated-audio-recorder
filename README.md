@@ -229,7 +229,10 @@ Nói rõ ràng trọn câu. Khi kết thúc câu bằng dấu câu, hệ thống
 
 🔍 Một vài điểm nhỏ cần rà soát trước khi lên bản giới thiệu chính thức:
 
-🔗 Mối liên hệ với tính năng ghi âm tự động: Các đoạn nội dung hiện mới mô tả bộ đồng hồ giờ Việt Nam mà chưa nêu rõ cách nó gắn trực tiếp với bản ghi âm (ví dụ: tự động gắn mốc giờ lên file ghi âm hay chỉ là đồng hồ đối chiếu trên đầu trang). ⚠️ Nếu chưa tự động chèn timestamp vào file, cách viết hiện tại dễ khiến người dùng hiểu nhầm.
+🔗 Mối liên hệ với tính năng ghi âm tự động: Các đoạn nội dung hiện mới mô tả bộ đồng hồ giờ Việt Nam mà chưa nêu rõ cách nó gắn trực tiếp với bản ghi âm (ví dụ: tự động gắn mốc giờ lên file ghi âm hay chỉ là đồng hồ đối chiếu trên đầu trang).
+
+⚠️ Nếu chưa tự động chèn timestamp vào file, cách viết hiện tại dễ khiến người dùng hiểu nhầm.
+
 🔢 Chi tiết định dạng 12 giờ: Bản mô tả ghi 01:00:00 SA đến 12:59:59 CH — nếu giao diện thực tế hiển thị mốc 12:00:00 SA (nửa đêm) hoặc 00:xx:xx thì bạn nên chỉnh lại ví dụ cho khớp để tránh lệch với thực tế. 🛠️
 ---
 ------

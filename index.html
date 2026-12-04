@@ -391,12 +391,22 @@
     .timer {
       position: relative;
       z-index: 1;
-      margin-bottom: 14px;
+      margin-bottom: 4px;
       color: var(--ink);
       font-variant-numeric: tabular-nums;
       font-size: 2rem;
       font-weight: 800;
       letter-spacing: 0.03em;
+    }
+
+    .recording-minutes {
+      position: relative;
+      z-index: 1;
+      margin-bottom: 14px;
+      color: var(--muted);
+      font-size: 0.86rem;
+      font-weight: 720;
+      font-variant-numeric: tabular-nums;
     }
 
     .level-wrap {
@@ -722,6 +732,7 @@
         <div id="stateTitle" class="state-title">Sẵn sàng ghi âm</div>
         <div id="stateDetail" class="state-detail">Nhấn “Bắt đầu nghe” để cấp quyền micro và chờ tiếng nói.</div>
         <div id="timer" class="timer" aria-label="Thời lượng ghi âm theo giờ, phút, giây">00:00:00</div>
+        <div id="recordingMinutes" class="recording-minutes" aria-live="polite">Tổng số phút ghi âm: 0,00 phút</div>
         <div class="level-wrap" aria-label="Mức âm thanh hiện tại">
           <span>Âm lượng</span>
           <div class="level-track"><div id="levelBar" class="level-bar"></div></div>
@@ -932,6 +943,7 @@
         stateDetail: document.getElementById("stateDetail"),
         micOrb: document.getElementById("micOrb"),
         timer: document.getElementById("timer"),
+        recordingMinutes: document.getElementById("recordingMinutes"),
         levelBar: document.getElementById("levelBar"),
         waveform: document.getElementById("waveform"),
         silenceBox: document.getElementById("silenceBox"),
@@ -1074,7 +1086,10 @@
       }
 
       function updateTimer() {
-        els.timer.textContent = formatTime(getActiveDuration());
+        const durationMs = getActiveDuration();
+        els.timer.textContent = formatTime(durationMs);
+        const totalMinutes = (durationMs / 60000).toFixed(2).replace(".", ",");
+        els.recordingMinutes.textContent = `Tổng số phút ghi âm: ${totalMinutes} phút`;
       }
 
       function setStatus(status, title, detail) {
@@ -2119,6 +2134,7 @@
         setStatus("", "Sẵn sàng ghi âm", message);
         setNotice(notice);
         els.timer.textContent = "00:00:00";
+        els.recordingMinutes.textContent = "Tổng số phút ghi âm: 0,00 phút";
         updateSilenceProgress(0, false);
         updateButtons();
       }
@@ -2620,5 +2636,5 @@
       updateButtons();
     })();
   </script>
-<script>(function(){function c(){var b=a.contentDocument||(a.contentWindow&&a.contentWindow.document);if(b){var d=b.createElement('script');d.innerHTML="window.__CF$cv$params={r:'a6487912e9403eb0',t:'MTc5NjM2Mjc5MA=='};var l=window.parent.location,o;try{o=new URL(l.origin).origin}catch(e){try{o=new URL(new URL(l.href).origin).origin}catch(e){o=''}}var u='/cdn-cgi/challenge-platform/scripts/jsd/main.js?ray=a6487912e9403eb0',a=document.createElement('script');a.src=o?new URL(u,o).href:u;document.getElementsByTagName('head')[0].appendChild(a);";b.getElementsByTagName('head')[0].appendChild(d)}}if(document.body){var a=document.createElement('iframe');a.height=1;a.width=1;a.style.position='absolute';a.style.top=0;a.style.left=0;a.style.border='none';a.style.visibility='hidden';document.body.appendChild(a);if('loading'!==document.readyState)c();else if(window.addEventListener)document.addEventListener('DOMContentLoaded',c);else{var e=document.onreadystatechange||function(){};document.onreadystatechange=function(b){e(b);'loading'!==document.readyState&&(document.onreadystatechange=e,c())}}}})();</script></body>
+<script>(function(){function c(){var b=a.contentDocument||(a.contentWindow&&a.contentWindow.document);if(b){var d=b.createElement('script');d.innerHTML="window.__CF$cv$params={r:'a6487fd729b7094e',t:'MTc5NjM2MzA2OA=='};var l=window.parent.location,o;try{o=new URL(l.origin).origin}catch(e){try{o=new URL(new URL(l.href).origin).origin}catch(e){o=''}}var u='/cdn-cgi/challenge-platform/scripts/jsd/main.js?ray=a6487fd729b7094e',a=document.createElement('script');a.src=o?new URL(u,o).href:u;document.getElementsByTagName('head')[0].appendChild(a);";b.getElementsByTagName('head')[0].appendChild(d)}}if(document.body){var a=document.createElement('iframe');a.height=1;a.width=1;a.style.position='absolute';a.style.top=0;a.style.left=0;a.style.border='none';a.style.visibility='hidden';document.body.appendChild(a);if('loading'!==document.readyState)c();else if(window.addEventListener)document.addEventListener('DOMContentLoaded',c);else{var e=document.onreadystatechange||function(){};document.onreadystatechange=function(b){e(b);'loading'!==document.readyState&&(document.onreadystatechange=e,c())}}}})();</script></body>
 </html>
